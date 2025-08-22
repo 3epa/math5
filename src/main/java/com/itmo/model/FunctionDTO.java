@@ -11,10 +11,6 @@ public class FunctionDTO {
         this.function = function;
     }
 
-    public double apply(double x) {
-        return function.apply(x);
-    }
-
     public Function<Double, Double> getFunction() {
         return function;
     }

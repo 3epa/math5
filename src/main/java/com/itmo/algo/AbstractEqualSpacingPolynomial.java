@@ -1,7 +1,6 @@
 package com.itmo.algo;
 
 import com.itmo.model.DataPoint;
-import com.itmo.utils.MathUtils;
 import com.itmo.exceptions.IncorrectInputException;
 
 import java.util.List;

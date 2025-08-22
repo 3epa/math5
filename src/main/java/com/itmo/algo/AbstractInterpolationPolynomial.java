@@ -38,7 +38,7 @@ public abstract class AbstractInterpolationPolynomial implements InterpolationMe
     @Override
     public void interpolate(List<DataPoint> dataPoints) throws IncorrectInputException {
         validateInput(dataPoints);
-    };
+    }
 
     public String getName() {
         return name;

@@ -28,7 +28,7 @@ import java.util.function.Function;
 
 public class MainGUI extends JFrame {
 
-    private List<DataPoint> dataPoints = new ArrayList<>();
+    private final List<DataPoint> dataPoints = new ArrayList<>();
 
     private JTextArea outputArea;
     private JTextArea pointsTextArea;
@@ -41,10 +41,10 @@ public class MainGUI extends JFrame {
 
     private ChartPanel chartPanel;
 
-    private List<AbstractInterpolationPolynomial> interpolationMethods;
-    private List<Boolean> methodValidity = new ArrayList<>();
+    private final List<AbstractInterpolationPolynomial> interpolationMethods;
+    private final List<Boolean> methodValidity = new ArrayList<>();
 
-    private List<FunctionDTO> functions;
+    private final List<FunctionDTO> functions;
 
     public MainGUI(List<AbstractInterpolationPolynomial> interpolationMethods, List<FunctionDTO> functions) {
         this.interpolationMethods = interpolationMethods;
@@ -298,17 +298,16 @@ public class MainGUI extends JFrame {
         output.append("МЕТОДЫ ИНТЕРПОЛЯЦИИ:\n");
         output.append("========================================\n");
 
-        for (int i = 0; i < interpolationMethods.size(); i++) {
-            AbstractInterpolationPolynomial polynomial = interpolationMethods.get(i);
+        for (AbstractInterpolationPolynomial polynomial : interpolationMethods) {
             output.append(String.format("%s:\n", polynomial.getName()));
             try {
                 polynomial.interpolate(dataPoints);
                 methodValidity.add(true);
-                output.append(String.format("Статус: УСПЕШНО\n"));
+                output.append("Статус: УСПЕШНО\n");
             } catch (IncorrectInputException e) {
                 methodValidity.add(false);
                 output.append("Статус: ОШИБКА\n");
-                output.append(e.getMessage() + "\n");
+                output.append(e.getMessage()).append("\n");
             }
             output.append("----------------------------------------\n");
         }
@@ -366,7 +365,7 @@ public class MainGUI extends JFrame {
                         if (!Double.isNaN(y) && !Double.isInfinite(y)) {
                             series.add(x, y);
                         }
-                    } catch (Exception e) {
+                    } catch (Exception ignored) {
                     }
                 }
                 dataset.addSeries(series);
